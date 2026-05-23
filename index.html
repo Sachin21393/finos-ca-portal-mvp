@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FinOS CA Portal MVP</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <nav class="topbar">
+    <a class="brand" href="#dashboard">FinOS<span>CA</span></a>
+    <div class="nav-links" aria-label="Primary">
+      <a href="#dashboard">Workspace</a>
+      <a href="#firm">Firm Ops</a>
+      <a href="#upload">Upload Portal</a>
+      <a href="#optimizer">Tax Optimizer</a>
+      <a href="#painpoints">CA Pain Points</a>
+    </div>
+  </nav>
+
+  <main>
+    <section class="hero" id="dashboard">
+      <div class="hero-grid">
+        <p class="eyebrow">STATIC MVP FOR CA DEMOS</p>
+        <h1>One link for documents.<br><em>One screen</em> for tax clarity.</h1>
+        <p class="hero-sub">A demo workspace showing how a CA can collect ITR documents, track missing items, compare old vs new regime, and verify client data before filing.</p>
+        <div class="hero-actions">
+          <a class="btn btn-gold" href="#upload">Open Client Link</a>
+          <a class="btn btn-outline" href="#optimizer">Try Tax Optimizer</a>
+        </div>
+        <div class="stat-row" aria-label="Demo stats">
+          <div><strong>18</strong><span>Active clients</span></div>
+          <div><strong>72%</strong><span>Docs collected</span></div>
+          <div><strong>Rs 38k</strong><span>Potential tax saved</span></div>
+          <div><strong>6</strong><span>Deadline alerts</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="workspace band">
+      <div class="section-head">
+        <p class="eyebrow">CA WORKFLOW DASHBOARD</p>
+        <h2>Replace WhatsApp chasing with a live filing board.</h2>
+      </div>
+
+      <div class="dashboard-layout">
+        <aside class="client-list" aria-label="Client list">
+          <button class="client active" data-client="ravi">
+            <span>Ravi Sharma</span>
+            <small>Salaried ITR</small>
+            <b>7/10 docs</b>
+          </button>
+          <button class="client" data-client="ananya">
+            <span>Ananya Foods LLP</span>
+            <small>GST + TDS</small>
+            <b>11/16 docs</b>
+          </button>
+          <button class="client" data-client="meera">
+            <span>Meera Nair</span>
+            <small>Capital gains</small>
+            <b>5/9 docs</b>
+          </button>
+        </aside>
+
+        <div class="panel main-panel">
+          <div class="panel-title">
+            <div>
+              <p class="eyebrow">CLIENT FILE</p>
+              <h3 id="clientName">Ravi Sharma</h3>
+            </div>
+            <span class="status warn" id="clientStatus">Awaiting 3 documents</span>
+          </div>
+
+          <div class="progress-wrap">
+            <div class="progress-copy">
+              <span id="progressLabel">Document readiness</span>
+              <strong id="progressValue">70%</strong>
+            </div>
+            <div class="progress"><span id="progressBar" style="width:70%"></span></div>
+          </div>
+
+          <div class="checklist" id="checklist"></div>
+        </div>
+
+        <div class="panel side-panel">
+          <p class="eyebrow">CA ACTIONS</p>
+          <h3>Shareable client link</h3>
+          <div class="link-box" id="demoLink">finos.app/upload/ravi-itr-2026</div>
+          <button class="btn btn-gold full" id="copyLink">Copy Demo Link</button>
+          <div class="activity">
+            <div><span></span> Form 16 uploaded today</div>
+            <div><span></span> HRA receipts still missing</div>
+            <div><span></span> Draft invoice ready after verification</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="firm band alt" id="firm">
+      <div class="section-head">
+        <p class="eyebrow">FIRM OPERATIONS DASHBOARD</p>
+        <h2>See how every employee, client file, and deadline is moving.</h2>
+      </div>
+
+      <div class="firm-grid">
+        <div class="ops-metrics">
+          <div class="metric panel">
+            <span>Documents uploaded today</span>
+            <strong>43</strong>
+            <small>17 still pending from clients</small>
+          </div>
+          <div class="metric panel">
+            <span>Files ready for CA review</span>
+            <strong>12</strong>
+            <small>4 high-value clients waiting</small>
+          </div>
+          <div class="metric panel">
+            <span>Deadline risk this week</span>
+            <strong>6</strong>
+            <small>GST, TDS, ITR and ROC mixed</small>
+          </div>
+          <div class="metric panel">
+            <span>Unbilled completed work</span>
+            <strong>Rs 86k</strong>
+            <small>Draft invoices need approval</small>
+          </div>
+        </div>
+
+        <div class="panel team-panel">
+          <div class="panel-title">
+            <div>
+              <p class="eyebrow">EMPLOYEE WORKLOAD</p>
+              <h3>Who is handling what</h3>
+            </div>
+            <span class="status warn">Live demo data</span>
+          </div>
+          <div class="team-table">
+            <div class="team-row head"><span>Employee</span><span>Assigned</span><span>Uploaded</span><span>At risk</span></div>
+            <div class="team-row">
+              <b>Priya</b><span>ITR clients</span>
+              <div class="mini-bar"><i style="width:82%"></i></div><em>2</em>
+            </div>
+            <div class="team-row">
+              <b>Aman</b><span>GST filings</span>
+              <div class="mini-bar"><i style="width:58%"></i></div><em>5</em>
+            </div>
+            <div class="team-row">
+              <b>Neha</b><span>TDS + payroll</span>
+              <div class="mini-bar"><i style="width:74%"></i></div><em>1</em>
+            </div>
+            <div class="team-row">
+              <b>Rahul</b><span>ROC filings</span>
+              <div class="mini-bar"><i style="width:46%"></i></div><em>3</em>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel pipeline-panel">
+          <p class="eyebrow">FILE PIPELINE</p>
+          <h3>From link sent to invoice collected</h3>
+          <div class="pipeline">
+            <div><strong>28</strong><span>Link sent</span></div>
+            <div><strong>19</strong><span>Docs received</span></div>
+            <div><strong>12</strong><span>CA review</span></div>
+            <div><strong>8</strong><span>Filed</span></div>
+            <div><strong>5</strong><span>Invoice pending</span></div>
+          </div>
+        </div>
+
+        <div class="panel alerts-panel">
+          <p class="eyebrow">TODAY'S ATTENTION LIST</p>
+          <h3>What the partner should ask the team</h3>
+          <div class="alert-list">
+            <div><b>Aman</b><span>5 GST files below 60% document readiness.</span></div>
+            <div><b>Rahul</b><span>ROC forms need director KYC before Friday.</span></div>
+            <div><b>Priya</b><span>12 ITR files are ready for final CA review.</span></div>
+            <div><b>Billing</b><span>Rs 86k completed work has no approved invoice.</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="upload band alt" id="upload">
+      <div class="section-head">
+        <p class="eyebrow">CLIENT UPLOAD PORTAL</p>
+        <h2>Client sees exactly what to upload and why it matters.</h2>
+      </div>
+
+      <div class="upload-shell">
+        <div class="panel upload-card">
+          <div class="panel-title">
+            <div>
+              <p class="eyebrow">RAVI SHARMA / FY 2025-26</p>
+              <h3>ITR document checklist</h3>
+            </div>
+            <span class="status ok">Secure link</span>
+          </div>
+          <div class="dropzone" id="dropzone">
+            <strong>Drop files here or click upload</strong>
+            <span>This static demo marks pending documents as uploaded.</span>
+            <button class="btn btn-outline" id="mockUpload">Upload sample document</button>
+          </div>
+          <div class="client-docs" id="clientDocs"></div>
+        </div>
+
+        <div class="explain-stack">
+          <div class="explain">
+            <b>For client</b>
+            <p>No more guessing what Form 16, 26AS, AIS, rent receipt, or bank statement means.</p>
+          </div>
+          <div class="explain">
+            <b>For CA</b>
+            <p>Every upload updates the CA dashboard, so the CA verifies instead of chasing on WhatsApp.</p>
+          </div>
+          <div class="explain">
+            <b>For billing</b>
+            <p>When the file becomes complete, the system can create a draft invoice automatically.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="optimizer band" id="optimizer">
+      <div class="section-head">
+        <p class="eyebrow">OLD VS NEW REGIME + HRA</p>
+        <h2>Turn salary documents into plain-English tax advice.</h2>
+      </div>
+
+      <div class="optimizer-grid">
+        <form class="panel calc-panel" id="taxForm">
+          <label>Annual gross salary
+            <input type="number" id="salary" value="1200000" min="0" step="10000">
+          </label>
+          <label>Basic salary per month
+            <input type="number" id="basic" value="50000" min="0" step="1000">
+          </label>
+          <label>HRA received per month
+            <input type="number" id="hra" value="22000" min="0" step="1000">
+          </label>
+          <label>Rent paid per month
+            <input type="number" id="rent" value="28000" min="0" step="1000">
+          </label>
+          <label>80C investments
+            <input type="number" id="ded80c" value="150000" min="0" max="150000" step="5000">
+          </label>
+          <label>City type
+            <select id="metro">
+              <option value="metro">Metro city</option>
+              <option value="nonmetro">Non-metro city</option>
+            </select>
+          </label>
+        </form>
+
+        <div class="panel result-panel">
+          <p class="eyebrow">RECOMMENDATION</p>
+          <h3 id="recommendation">Old regime saves more</h3>
+          <div class="tax-cards">
+            <div>
+              <span>Old regime tax</span>
+              <strong id="oldTax">Rs 0</strong>
+            </div>
+            <div>
+              <span>New regime tax</span>
+              <strong id="newTax">Rs 0</strong>
+            </div>
+          </div>
+          <div class="savings" id="savingsText">You save Rs 0.</div>
+          <div class="hra-result">
+            <span>HRA exemption found</span>
+            <strong id="hraExempt">Rs 0</strong>
+            <p id="hraDocs">Collect rent receipts and landlord PAN if rent exceeds Rs 8,333 per month.</p>
+          </div>
+        </div>
+
+        <div class="panel verify-panel">
+          <p class="eyebrow">CA VERIFICATION VIEW</p>
+          <h3>What the CA confirms</h3>
+          <ul>
+            <li>Salary split matches Form 16 or payslip.</li>
+            <li>Rent receipts match rent amount and months claimed.</li>
+            <li>Landlord PAN is available when required.</li>
+            <li>80C proof is capped correctly at Rs 1,50,000.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="painpoints band alt" id="painpoints">
+      <div class="section-head">
+        <p class="eyebrow">WHAT CAS FACE DAILY</p>
+        <h2>Layman terms, real pain, and how this MVP expands.</h2>
+      </div>
+      <div class="pain-grid">
+        <article><span>GST</span><h3>Monthly business tax returns</h3><p>Businesses report sales, purchases, and tax payable. Your product can track due dates, collect sales data, and show missing invoices.</p></article>
+        <article><span>TDS</span><h3>Tax deducted before payment</h3><p>Companies deduct tax from salaries, contractors, rent, or fees. Your product can flag mismatches before the CA files quarterly returns.</p></article>
+        <article><span>ITR</span><h3>Annual income tax filing</h3><p>Individuals declare salary, bank interest, investments, rent, and capital gains. Your current MVP already solves this document flow.</p></article>
+        <article><span>ROC</span><h3>Company annual compliance</h3><p>Private companies file yearly forms about directors and financials. Your product can add company compliance calendars later.</p></article>
+        <article><span>Billing leakage</span><h3>CA does work but forgets invoice</h3><p>When a task is completed, your product can auto-create a draft invoice so revenue does not slip out.</p></article>
+        <article><span>Queries</span><h3>Same questions again and again</h3><p>Clients ask status, refund, deductions, and documents. Your portal answers common questions through status cards and explainers.</p></article>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">Demo link copied</div>
+  <script src="app.js"></script>
+</body>
+</html>
